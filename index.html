@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Attendance System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="login-card" id="loginPage">
+      <h1>Online Attendance System</h1>
+      <p class="subtitle">Login to continue</p>
+
+      <label>Email</label>
+      <input id="email" type="email" placeholder="Enter email">
+
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Enter password">
+
+      <label>Role</label>
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="teacher">Teacher</option>
+        <option value="student">Student</option>
+      </select>
+
+      <button onclick="login()">Login</button>
+      <p id="loginMessage" class="message"></p>
+
+      <div class="demo">
+        <strong>Demo Login</strong><br>
+        Admin: admin@demo.com / admin123<br>
+        Teacher: teacher@demo.com / teacher123<br>
+        Student: student@demo.com / student123
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <header>
+        <div>
+          <h1>Online Attendance</h1>
+          <p id="welcome"></p>
+        </div>
+        <button class="logout" onclick="logout()">Logout</button>
+      </header>
+
+      <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('attendance')">Attendance</button>
+        <button onclick="showSection('students')">Students</button>
+        <button onclick="showSection('reports')">Reports</button>
+      </nav>
+
+      <main>
+        <section id="dashboard" class="section">
+          <h2>Dashboard</h2>
+          <div class="cards">
+            <div class="card"><h3>Total Students</h3><p id="totalStudents">0</p></div>
+            <div class="card"><h3>Present Today</h3><p id="presentToday">0</p></div>
+            <div class="card"><h3>Absent Today</h3><p id="absentToday">0</p></div>
+            <div class="card"><h3>Attendance Rate</h3><p id="attendanceRate">0%</p></div>
+          </div>
+        </section>
+
+        <section id="attendance" class="section hidden">
+          <h2>Take Attendance</h2>
+          <div class="toolbar">
+            <input id="attendanceDate" type="date">
+            <select id="subject">
+              <option>Business Analytics</option>
+              <option>Management Research Methods</option>
+              <option>Financial Management</option>
+              <option>Information Systems</option>
+            </select>
+            <button onclick="markAll('Present')">Mark All Present</button>
+            <button onclick="markAll('Absent')">Mark All Absent</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Roll No.</th><th>Student</th><th>Status</th></tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+          <button class="save" onclick="saveAttendance()">Save Attendance</button>
+          <p id="saveMessage" class="message"></p>
+        </section>
+
+        <section id="students" class="section hidden">
+          <h2>Students</h2>
+          <input id="studentSearch" onkeyup="renderStudents()" placeholder="Search student...">
+          <table>
+            <thead><tr><th>Roll No.</th><th>Name</th><th>Email</th><th>Course</th></tr></thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </section>
+
+        <section id="reports" class="section hidden">
+          <h2>Attendance Report</h2>
+          <table>
+            <thead><tr><th>Roll No.</th><th>Student</th><th>Present</th><th>Absent</th><th>Percentage</th></tr></thead>
+            <tbody id="reportsTable"></tbody>
+          </table>
+          <button onclick="window.print()">Print Report</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
